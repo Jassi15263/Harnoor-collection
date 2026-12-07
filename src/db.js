@@ -27,6 +27,7 @@ function initDb(dbPath, uploadsDir, options = {}) {
     CREATE TABLE IF NOT EXISTS sessions (
       token TEXT PRIMARY KEY,
       user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      scope TEXT NOT NULL DEFAULT 'customer',
       expires_at TEXT NOT NULL
     );
 
@@ -242,6 +243,12 @@ function initDb(dbPath, uploadsDir, options = {}) {
   const productCols = db.prepare('PRAGMA table_info(products)').all();
   if (!productCols.some((c) => c.name === 'images_json')) {
     db.exec("ALTER TABLE products ADD COLUMN images_json TEXT DEFAULT '[]'");
+  }
+
+  // Safe migration for session scope isolation ('customer' vs 'admin')
+  const sessionCols = db.prepare('PRAGMA table_info(sessions)').all();
+  if (!sessionCols.some((c) => c.name === 'scope')) {
+    db.exec("ALTER TABLE sessions ADD COLUMN scope TEXT NOT NULL DEFAULT 'customer'");
   }
 
   seedCoreConfig(db, options.adminEmail || process.env.ADMIN_EMAIL || '');

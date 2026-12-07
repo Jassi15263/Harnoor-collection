@@ -1,9 +1,9 @@
-const CACHE_NAME = 'harnoor-collection-v3';
+const CACHE_NAME = 'harnoor-collection-v4';
 const APP_SHELL = [
   '/',
-  '/css/styles.css?v=18',
-  '/js/api.js?v=18',
-  '/js/store.js?v=18',
+  '/css/styles.css?v=19',
+  '/js/api.js?v=19',
+  '/js/store.js?v=19',
   '/manifest.webmanifest',
   '/icons/icon-192.png',
   '/icons/icon-512.png',

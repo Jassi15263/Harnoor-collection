@@ -637,6 +637,71 @@
     prefillAddressFromLocation();
   }
 
+  function renderAdminEntryPoints() {
+    const headerSlot = document.getElementById('header-admin-slot');
+    const mobileSlot = document.getElementById('mobile-admin-slot');
+    const profileSlot = document.getElementById('profile-admin-slot');
+    const canOpen = Boolean(state.user && state.user.can_open_admin && state.user.admin_path);
+
+    if (!canOpen) {
+      [headerSlot, mobileSlot, profileSlot].forEach((el) => {
+        if (el) {
+          el.innerHTML = '';
+          el.classList.add('hidden');
+        }
+      });
+      return;
+    }
+
+    const adminPath = state.user.admin_path;
+    const openAdminPortal = () => {
+      window.location.assign(adminPath);
+    };
+
+    if (headerSlot) {
+      headerSlot.classList.remove('hidden');
+      headerSlot.innerHTML = `
+        <button type="button" class="mkt-nav-btn mkt-admin-btn" id="btn-header-admin" title="Open Admin Panel (Email OTP required)">
+          <span class="nav-ico" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </span>
+          <span class="nav-copy">
+            <span class="small-lbl">Store</span>
+            <span class="main-lbl">Admin Panel</span>
+          </span>
+        </button>
+      `;
+      document.getElementById('btn-header-admin').onclick = openAdminPortal;
+    }
+
+    if (mobileSlot) {
+      mobileSlot.classList.remove('hidden');
+      mobileSlot.innerHTML = `
+        <button type="button" class="mobile-icon-btn mobile-admin-pill" id="btn-mobile-admin" title="Open Admin Panel" aria-label="Open Admin Panel">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span>Admin</span>
+        </button>
+      `;
+      document.getElementById('btn-mobile-admin').onclick = openAdminPortal;
+    }
+
+    if (profileSlot) {
+      profileSlot.classList.remove('hidden');
+      profileSlot.innerHTML = `
+        <div class="admin-portal-banner">
+          <div>
+            <strong>Admin Panel Access</strong>
+            <div class="small muted">Authorized for ${escapeHtml(state.user.email || '')} • Email OTP verification required</div>
+          </div>
+          <button type="button" class="btn btn-amber" id="btn-profile-admin" style="font-weight:700;">
+            🛡️ Open Admin Panel →
+          </button>
+        </div>
+      `;
+      document.getElementById('btn-profile-admin').onclick = openAdminPortal;
+    }
+  }
+
   function renderAuthButton() {
     const smallLbl = document.getElementById('auth-small-lbl');
     const mainLbl = document.getElementById('auth-main-lbl');
@@ -651,6 +716,7 @@
       mainLbl.textContent = 'Sign In';
       if (mnavAuthLbl) mnavAuthLbl.textContent = 'Sign In';
     }
+    renderAdminEntryPoints();
   }
 
   async function loadProducts() {
@@ -2065,10 +2131,18 @@
 
     if (state.user) {
       subtitle.textContent = `Signed in as ${state.user.name} (+91 ${state.user.phone})`;
+      const showAdminBtn = Boolean(state.user.can_open_admin && state.user.admin_path);
       authActions.innerHTML = `
+        ${showAdminBtn ? '<button type="button" class="btn btn-sm btn-amber" id="dash-open-admin">🛡️ Admin Panel</button>' : ''}
         <button type="button" class="btn btn-sm" id="dash-refresh">↻ Refresh</button>
         <button type="button" class="btn btn-sm btn-danger" id="dash-logout">Sign Out</button>
       `;
+      if (showAdminBtn) {
+        const adminPath = state.user.admin_path;
+        document.getElementById('dash-open-admin').onclick = () => {
+          window.location.assign(adminPath);
+        };
+      }
       document.getElementById('dash-refresh').onclick = loadCustomerDashboard;
       document.getElementById('dash-logout').onclick = logout;
 

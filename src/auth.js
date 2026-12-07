@@ -48,12 +48,13 @@ function getSessionToken(req, scope = 'auto') {
   return cookies[ADMIN_COOKIE] || cookies[CUSTOMER_COOKIE] || cookies[LEGACY_COOKIE] || null;
 }
 
-function createSession(db, userId) {
+function createSession(db, userId, scope = 'customer') {
   const token = crypto.randomBytes(32).toString('hex');
   const expiresAt = new Date(Date.now() + SESSION_TTL_MS).toISOString();
+  const safeScope = scope === 'admin' ? 'admin' : 'customer';
   db.prepare(
-    'INSERT INTO sessions (token, user_id, expires_at) VALUES (?, ?, ?)'
-  ).run(token, userId, expiresAt);
+    'INSERT INTO sessions (token, user_id, scope, expires_at) VALUES (?, ?, ?, ?)'
+  ).run(token, userId, safeScope, expiresAt);
   return { token, expiresAt };
 }
 
@@ -63,7 +64,7 @@ function getSessionUser(db, req, scope = 'auto') {
 
   const row = db
     .prepare(
-      `SELECT u.id, u.name, u.phone, u.email, u.role, u.address, s.expires_at
+      `SELECT u.id, u.name, u.phone, u.email, u.role, u.address, s.scope AS session_scope, s.expires_at
        FROM sessions s
        JOIN users u ON u.id = s.user_id
        WHERE s.token = ?`
@@ -75,6 +76,9 @@ function getSessionUser(db, req, scope = 'auto') {
     db.prepare('DELETE FROM sessions WHERE token = ?').run(token);
     return null;
   }
+  const sessionScope = row.session_scope || 'customer';
+  if (scope === 'admin' && sessionScope !== 'admin') return null;
+  if (scope === 'customer' && sessionScope !== 'customer') return null;
 
   return {
     id: row.id,

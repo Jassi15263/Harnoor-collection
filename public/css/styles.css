@@ -3556,3 +3556,37 @@ a {
     display: none !important;
   }
 }
+
+/* Authorized Admin Portal Entry (shown dynamically only for ADMIN_EMAIL) */
+.mkt-admin-btn {
+  border-color: rgba(251, 191, 36, 0.55);
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(136, 19, 55, 0.35));
+}
+
+.mobile-admin-pill {
+  width: auto !important;
+  padding: 0 9px !important;
+  gap: 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #1c1416 !important;
+  background: linear-gradient(135deg, #fcd34d, #f59e0b) !important;
+  border-color: rgba(254, 240, 138, 0.85) !important;
+}
+
+.admin-portal-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 13px 15px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #fffbeb, #fff1f2);
+  border: 1px solid rgba(217, 119, 6, 0.38);
+}
+
+.admin-portal-banner strong {
+  color: var(--primary);
+  font-size: 0.96rem;
+}

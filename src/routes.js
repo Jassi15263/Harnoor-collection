@@ -69,6 +69,34 @@ function isValidEmail(email) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
 
+function resolveAllowedAdminEmail(db, apiOptions = {}) {
+  const configuredAdminEmail = normalizeEmail(
+    apiOptions.adminEmail || process.env.ADMIN_EMAIL
+  );
+  if (configuredAdminEmail) return configuredAdminEmail;
+  const adminRow = db
+    .prepare("SELECT email FROM users WHERE role = 'admin' LIMIT 1")
+    .get();
+  return normalizeEmail(adminRow?.email);
+}
+
+function decorateStorefrontUser(db, user, apiOptions = {}) {
+  if (!user) return null;
+  const allowedAdminEmail = resolveAllowedAdminEmail(db, apiOptions);
+  const canOpenAdmin =
+    Boolean(allowedAdminEmail) &&
+    allowedAdminEmail !== 'admin@harnoorcollection.local' &&
+    normalizeEmail(user.email) === allowedAdminEmail;
+  if (!canOpenAdmin) {
+    return { ...user, can_open_admin: false };
+  }
+  return {
+    ...user,
+    can_open_admin: true,
+    admin_path: '/admin',
+  };
+}
+
 async function issueEmailOtp(db, targetKey, recipientEmail, isAdmin, apiOptions = {}) {
   const prevOtp = db
     .prepare('SELECT last_sent_at FROM email_otps WHERE target = ?')
@@ -331,7 +359,8 @@ async function handleApi(req, res, urlObj, db, uploadsDir, apiOptions = {}) {
         }
       }
 
-      const session = createSession(db, row.id);
+      const scope = row.role === 'admin' ? 'admin' : 'customer';
+      const session = createSession(db, row.id, scope);
       const user = {
         id: row.id,
         name: row.name,
@@ -341,11 +370,13 @@ async function handleApi(req, res, urlObj, db, uploadsDir, apiOptions = {}) {
         role: row.role,
       };
 
-      const scope = row.role === 'admin' ? 'admin' : 'customer';
       return sendJson(
         res,
         200,
-        { user, token: session.token },
+        {
+          user: scope === 'customer' ? decorateStorefrontUser(db, user, apiOptions) : user,
+          token: session.token,
+        },
         { 'Set-Cookie': sessionCookieHeader(session.token, false, scope) }
       );
     }
@@ -374,7 +405,9 @@ async function handleApi(req, res, urlObj, db, uploadsDir, apiOptions = {}) {
           ? 'admin'
           : 'customer';
       const user = getSessionUser(db, req, scope);
-      return sendJson(res, 200, { user });
+      return sendJson(res, 200, {
+        user: scope === 'customer' ? decorateStorefrontUser(db, user, apiOptions) : user,
+      });
     }
 
     // Auth: update profile (customer)
@@ -417,7 +450,9 @@ async function handleApi(req, res, urlObj, db, uploadsDir, apiOptions = {}) {
       const updated = db
         .prepare('SELECT id, name, phone, email, address, role FROM users WHERE id = ?')
         .get(user.id);
-      return sendJson(res, 200, { user: updated });
+      return sendJson(res, 200, {
+        user: decorateStorefrontUser(db, updated, apiOptions),
+      });
     }
 
     // Auth: Send Email OTP for customer login / signup
@@ -428,19 +463,9 @@ async function handleApi(req, res, urlObj, db, uploadsDir, apiOptions = {}) {
         return sendError(res, 400, 'Please enter a valid email address.');
       }
 
-      const configuredAdminEmail = normalizeEmail(
-        apiOptions.adminEmail || process.env.ADMIN_EMAIL
-      );
       const existing = db
         .prepare('SELECT id, name, phone, role FROM users WHERE LOWER(COALESCE(email, \'\')) = LOWER(?)')
         .get(email);
-      if ((existing && existing.role === 'admin') || (configuredAdminEmail && email === configuredAdminEmail)) {
-        return sendError(
-          res,
-          403,
-          'This email is reserved for Admin. Please use your customer email address.'
-        );
-      }
 
       await issueEmailOtp(db, `cust:${email}`, email, false, apiOptions);
 
@@ -470,10 +495,6 @@ async function handleApi(req, res, urlObj, db, uploadsDir, apiOptions = {}) {
       let user = db
         .prepare("SELECT id, name, phone, email, address, role FROM users WHERE LOWER(COALESCE(email, '')) = LOWER(?)")
         .get(email);
-
-      if (user && user.role === 'admin') {
-        return sendError(res, 403, 'Admin accounts must sign in at the Admin Panel.');
-      }
 
       if (!user) {
         if (!name || name.length < 2) {
@@ -531,12 +552,12 @@ async function handleApi(req, res, urlObj, db, uploadsDir, apiOptions = {}) {
       }
 
       db.prepare('DELETE FROM email_otps WHERE target = ?').run(`cust:${email}`);
-      const session = createSession(db, user.id);
+      const session = createSession(db, user.id, 'customer');
 
       return sendJson(
         res,
         200,
-        { user, token: session.token },
+        { user: decorateStorefrontUser(db, user, apiOptions), token: session.token },
         { 'Set-Cookie': sessionCookieHeader(session.token, false, 'customer') }
       );
     }
@@ -549,13 +570,7 @@ async function handleApi(req, res, urlObj, db, uploadsDir, apiOptions = {}) {
         return sendError(res, 400, 'Please enter a valid Admin email address.');
       }
 
-      const configuredAdminEmail = normalizeEmail(
-        apiOptions.adminEmail || process.env.ADMIN_EMAIL
-      );
-      const adminRow = db
-        .prepare("SELECT id, name, phone, email, role FROM users WHERE role = 'admin' LIMIT 1")
-        .get();
-      const allowedAdminEmail = configuredAdminEmail || normalizeEmail(adminRow?.email);
+      const allowedAdminEmail = resolveAllowedAdminEmail(db, apiOptions);
 
       if (!allowedAdminEmail || allowedAdminEmail === 'admin@harnoorcollection.local') {
         return sendError(
@@ -591,13 +606,10 @@ async function handleApi(req, res, urlObj, db, uploadsDir, apiOptions = {}) {
         return sendError(res, 400, 'Valid Admin email address is required.');
       }
 
-      const configuredAdminEmail = normalizeEmail(
-        apiOptions.adminEmail || process.env.ADMIN_EMAIL
-      );
       const adminUser = db
         .prepare("SELECT id, name, phone, email, address, role FROM users WHERE role = 'admin' LIMIT 1")
         .get();
-      const allowedAdminEmail = configuredAdminEmail || normalizeEmail(adminUser?.email);
+      const allowedAdminEmail = resolveAllowedAdminEmail(db, apiOptions);
 
       if (!adminUser || !allowedAdminEmail || email !== allowedAdminEmail) {
         return sendError(res, 403, 'Not authorized for Admin Panel access.');
@@ -606,7 +618,7 @@ async function handleApi(req, res, urlObj, db, uploadsDir, apiOptions = {}) {
       verifyEmailOtpRecord(db, `admin:${email}`, otp);
       db.prepare('DELETE FROM email_otps WHERE target = ?').run(`admin:${email}`);
 
-      const session = createSession(db, adminUser.id);
+      const session = createSession(db, adminUser.id, 'admin');
       return sendJson(
         res,
         200,

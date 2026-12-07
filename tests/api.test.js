@@ -65,12 +65,29 @@ test('Harnoor Collection Email OTP: Admin Email-only OTP login, Customer Email O
   });
   assert.equal(nonAdminOtp.status, 403);
 
-  // Admin email cannot be used on customer OTP endpoint
+  // Admin email can sign in on storefront to reveal the Admin Panel button,
+  // but its storefront session CANNOT bypass Admin Email OTP on /api/admin/*
   const adminOnCustOtp = await api('/api/auth/send-otp', {
     method: 'POST',
     body: JSON.stringify({ email: 'owner@harnoorcollection.com' }),
   });
-  assert.equal(adminOnCustOtp.status, 403);
+  assert.equal(adminOnCustOtp.status, 200);
+  assert.equal(adminOnCustOtp.body.isNewUser, false);
+  const adminStorefrontOtp = sentEmails.get('cust:owner@harnoorcollection.com');
+  assert.match(adminStorefrontOtp, /^\d{6}$/);
+
+  const adminStorefrontVerify = await api('/api/auth/verify-otp', {
+    method: 'POST',
+    body: JSON.stringify({ email: 'owner@harnoorcollection.com', otp: adminStorefrontOtp }),
+  });
+  assert.equal(adminStorefrontVerify.status, 200);
+  assert.equal(adminStorefrontVerify.body.user.can_open_admin, true);
+  assert.equal(adminStorefrontVerify.body.user.admin_path, '/admin');
+
+  const storefrontTokenBlockedOnAdmin = await api('/api/admin/orders', {
+    headers: { Authorization: `Bearer ${adminStorefrontVerify.body.token}` },
+  });
+  assert.equal(storefrontTokenBlockedOnAdmin.status, 403);
 
   // 3. Admin Email OTP login (OTP NEVER exposed in API response)
   const adminSend = await api('/api/admin/auth/send-otp', {
@@ -192,6 +209,8 @@ test('Harnoor Collection Email OTP: Admin Email-only OTP login, Customer Email O
   assert.equal(custVerify.status, 200);
   assert.equal(custVerify.body.user.email, 'priya@gmail.com');
   assert.equal(custVerify.body.user.phone, '9123456789');
+  assert.equal(custVerify.body.user.can_open_admin, false);
+  assert.equal(custVerify.body.user.admin_path, undefined);
   const custToken = custVerify.body.token;
 
   // Profile update (name, phone, address)

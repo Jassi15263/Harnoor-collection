@@ -11,7 +11,7 @@
   <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="apple-touch-icon" href="/icons/icon-192.png" />
   <title>Harnoor Collection — Shop &amp; Book Online</title>
-  <link rel="stylesheet" href="/css/styles.css?v=18" />
+  <link rel="stylesheet" href="/css/styles.css?v=19" />
 </head>
 <body>
   <!-- Royal Velvet & Gold Boutique Header -->
@@ -37,6 +37,7 @@
         </button>
 
         <div class="mobile-top-actions" aria-label="Quick mobile actions">
+          <span id="mobile-admin-slot" class="hidden"></span>
           <button type="button" class="mobile-icon-btn" id="mobile-btn-wishlist" title="Saved Wishlist" aria-label="Saved Wishlist">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
             <span class="mobile-icon-badge hidden" id="mobile-wish-count">0</span>
@@ -57,6 +58,7 @@
         </form>
 
         <div class="mkt-actions">
+          <span id="header-admin-slot" class="hidden"></span>
           <button type="button" class="mkt-nav-btn" id="btn-auth">
             <span class="nav-ico" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
@@ -315,6 +317,8 @@
             <button type="button" class="btn btn-sm btn-danger" id="btn-profile-logout">Sign Out</button>
           </div>
         </div>
+
+        <div id="profile-admin-slot" class="hidden" style="margin-top:16px;"></div>
 
         <form id="profile-form" style="margin-top:18px; display:flex; flex-direction:column; gap:13px;">
           <div class="form-grid" style="grid-template-columns:1fr 1fr; gap:12px;">
@@ -737,7 +741,7 @@
     </button>
   </nav>
 
-  <script src="/js/api.js?v=18"></script>
-  <script src="/js/store.js?v=18"></script>
+  <script src="/js/api.js?v=19"></script>
+  <script src="/js/store.js?v=19"></script>
 </body>
 </html>
