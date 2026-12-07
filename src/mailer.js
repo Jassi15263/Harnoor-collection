@@ -60,13 +60,152 @@ function createSmtpLineReader(socket) {
   };
 }
 
+function formatNetError(err) {
+  if (!err) return 'Unknown network error';
+  if (err.message) return err.message;
+  if (Array.isArray(err.errors) && err.errors.length > 0) {
+    return err.errors
+      .map((e) => e.message || e.code || String(e))
+      .filter(Boolean)
+      .join('; ');
+  }
+  return err.code || String(err);
+}
+
+async function sendViaBrevo({ apiKey, senderEmail, fromName, to, subject, html, text }) {
+  const res = await fetch('https://api.brevo.com/v3/smtp/email', {
+    method: 'POST',
+    headers: {
+      accept: 'application/json',
+      'content-type': 'application/json',
+      'api-key': apiKey,
+    },
+    body: JSON.stringify({
+      sender: {
+        name: String(fromName || 'Harnoor Collection').trim(),
+        email: senderEmail,
+      },
+      to: [{ email: to }],
+      subject,
+      htmlContent: html || undefined,
+      textContent: text || undefined,
+    }),
+    signal: AbortSignal.timeout(15000),
+  });
+  if (!res.ok) {
+    const body = await res.text().catch(() => '');
+    throw Object.assign(
+      new Error(`Brevo email API failed (${res.status}): ${body || res.statusText}`),
+      { statusCode: 502 }
+    );
+  }
+  return { ok: true };
+}
+
+async function sendViaResend({ apiKey, senderEmail, fromName, to, subject, html, text }) {
+  const safeFromName = String(fromName || 'Harnoor Collection').replace(/["\r\n]/g, '');
+  const res = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      from: `${safeFromName} <${senderEmail}>`,
+      to: [to],
+      subject,
+      html: html || undefined,
+      text: text || undefined,
+    }),
+    signal: AbortSignal.timeout(15000),
+  });
+  if (!res.ok) {
+    const body = await res.text().catch(() => '');
+    throw Object.assign(
+      new Error(`Resend email API failed (${res.status}): ${body || res.statusText}`),
+      { statusCode: 502 }
+    );
+  }
+  return { ok: true };
+}
+
+async function sendViaWebhook({ webhookUrl, secret, fromName, to, subject, html, text }) {
+  const res = await fetch(webhookUrl, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    redirect: 'follow',
+    body: JSON.stringify({
+      secret: secret || '',
+      fromName: String(fromName || 'Harnoor Collection').trim(),
+      to,
+      subject,
+      html: html || '',
+      text: text || '',
+    }),
+    signal: AbortSignal.timeout(15000),
+  });
+  if (!res.ok) {
+    const body = await res.text().catch(() => '');
+    throw Object.assign(
+      new Error(`Email webhook failed (${res.status}): ${body || res.statusText}`),
+      { statusCode: 502 }
+    );
+  }
+  const raw = await res.text().catch(() => '');
+  if (raw) {
+    try {
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.ok === false) {
+        throw Object.assign(
+          new Error(parsed.error || 'Email webhook rejected the request.'),
+          { statusCode: 502 }
+        );
+      }
+    } catch (e) {
+      if (e && e.statusCode) throw e;
+    }
+  }
+  return { ok: true };
+}
+
 async function sendGmailSmtp({ user, pass, fromName, to, subject, html, text }) {
-  const cleanUser = String(user || '').trim();
+  const cleanUser = String(user || process.env.MAIL_FROM || '').trim();
   const cleanPass = String(pass || '').replace(/\s+/g, '').trim();
+
+  const brevoKey = String(process.env.BREVO_API_KEY || '').trim();
+  if (brevoKey) {
+    if (!cleanUser) {
+      throw Object.assign(
+        new Error('Set GMAIL_USER (or MAIL_FROM) along with BREVO_API_KEY to send OTP emails.'),
+        { statusCode: 503 }
+      );
+    }
+    return sendViaBrevo({ apiKey: brevoKey, senderEmail: cleanUser, fromName, to, subject, html, text });
+  }
+
+  const resendKey = String(process.env.RESEND_API_KEY || '').trim();
+  if (resendKey) {
+    const sender = String(process.env.MAIL_FROM || cleanUser || 'onboarding@resend.dev').trim();
+    return sendViaResend({ apiKey: resendKey, senderEmail: sender, fromName, to, subject, html, text });
+  }
+
+  const webhookUrl = String(process.env.EMAIL_WEBHOOK_URL || '').trim();
+  if (webhookUrl) {
+    return sendViaWebhook({
+      webhookUrl,
+      secret: String(process.env.EMAIL_WEBHOOK_SECRET || '').trim(),
+      fromName,
+      to,
+      subject,
+      html,
+      text,
+    });
+  }
+
   if (!cleanUser || !cleanPass) {
     throw Object.assign(
       new Error(
-        'Gmail OTP service is not configured yet. Please set GMAIL_USER and GMAIL_APP_PASSWORD in .env.'
+        'Email OTP service is not configured yet. Set EMAIL_WEBHOOK_URL / BREVO_API_KEY (for Render Free) or GMAIL_USER + GMAIL_APP_PASSWORD.'
       ),
       { statusCode: 503 }
     );
@@ -78,6 +217,7 @@ async function sendGmailSmtp({ user, pass, fromName, to, subject, html, text }) 
         host: 'smtp.gmail.com',
         port: 465,
         servername: 'smtp.gmail.com',
+        family: 4,
       },
       async () => {
         const readReply = createSmtpLineReader(socket);
@@ -164,8 +304,14 @@ async function sendGmailSmtp({ user, pass, fromName, to, subject, html, text }) 
     });
 
     socket.on('error', (err) => {
+      const detail = formatNetError(err);
+      const isBlockedOrTimeout =
+        /ETIMEDOUT|ENETUNREACH|ECONNREFUSED|EHOSTUNREACH/i.test(detail);
+      const msg = isBlockedOrTimeout
+        ? `Unable to connect to Gmail SMTP (${detail}). Note: Render Free tier blocks SMTP ports 465/587 — set EMAIL_WEBHOOK_URL or BREVO_API_KEY in Render Environment Variables.`
+        : `Unable to connect to Gmail SMTP: ${detail}`;
       reject(
-        Object.assign(new Error(`Unable to connect to Gmail SMTP: ${err.message}`), {
+        Object.assign(new Error(msg), {
           statusCode: 502,
         })
       );
