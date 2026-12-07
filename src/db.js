@@ -31,6 +31,11 @@ function initDb(dbPath, uploadsDir, options = {}) {
       expires_at TEXT NOT NULL
     );
 
+    CREATE TABLE IF NOT EXISTS revoked_tokens (
+      token_hash TEXT PRIMARY KEY,
+      revoked_at TEXT NOT NULL
+    );
+
     CREATE TABLE IF NOT EXISTS settings (
       key TEXT PRIMARY KEY,
       value TEXT NOT NULL

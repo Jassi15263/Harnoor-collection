@@ -340,6 +340,31 @@ test('Harnoor Collection Email OTP: Admin Email-only OTP login, Customer Email O
     }),
   });
   assert.equal(prodWithBothCookies.status, 201);
+
+  // Persistent Amazon/Flipkart-style session: survives DB sessions wipe via HMAC signature,
+  // and logout permanently revokes the token
+  server.db.exec('DELETE FROM sessions');
+  const persistedAdminMe = await api('/api/auth/me?scope=admin', {
+    headers: { Authorization: `Bearer ${adminToken}` },
+  });
+  assert.equal(persistedAdminMe.status, 200);
+  assert.equal(persistedAdminMe.body.user.role, 'admin');
+
+  const persistedCustMe = await api('/api/auth/me', {
+    headers: { Authorization: `Bearer ${custToken}` },
+  });
+  assert.equal(persistedCustMe.status, 200);
+  assert.equal(persistedCustMe.body.user.email, 'priya@gmail.com');
+
+  const logoutRes = await api('/api/auth/logout', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${custToken}` },
+  });
+  assert.equal(logoutRes.status, 200);
+  const afterLogoutMe = await api('/api/auth/me', {
+    headers: { Authorization: `Bearer ${custToken}` },
+  });
+  assert.equal(afterLogoutMe.body.user, null);
 });
 
 test('Migrating legacy orders table preserves order_items FK to orders (never orders_old)', async (t) => {

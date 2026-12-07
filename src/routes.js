@@ -7,6 +7,7 @@ const {
   getSessionUser,
   deleteSession,
   sessionCookieHeader,
+  getSessionToken,
 } = require('./auth');
 const {
   readJsonBody,
@@ -405,9 +406,18 @@ async function handleApi(req, res, urlObj, db, uploadsDir, apiOptions = {}) {
           ? 'admin'
           : 'customer';
       const user = getSessionUser(db, req, scope);
-      return sendJson(res, 200, {
-        user: scope === 'customer' ? decorateStorefrontUser(db, user, apiOptions) : user,
-      });
+      const activeToken = user ? getSessionToken(req, scope) : null;
+      const headers = activeToken
+        ? { 'Set-Cookie': sessionCookieHeader(activeToken, false, scope) }
+        : {};
+      return sendJson(
+        res,
+        200,
+        {
+          user: scope === 'customer' ? decorateStorefrontUser(db, user, apiOptions) : user,
+        },
+        headers
+      );
     }
 
     // Auth: update profile (customer)
@@ -619,11 +629,17 @@ async function handleApi(req, res, urlObj, db, uploadsDir, apiOptions = {}) {
       db.prepare('DELETE FROM email_otps WHERE target = ?').run(`admin:${email}`);
 
       const session = createSession(db, adminUser.id, 'admin');
+      const custSession = createSession(db, adminUser.id, 'customer');
       return sendJson(
         res,
         200,
         { user: adminUser, token: session.token },
-        { 'Set-Cookie': sessionCookieHeader(session.token, false, 'admin') }
+        {
+          'Set-Cookie': [
+            sessionCookieHeader(session.token, false, 'admin'),
+            sessionCookieHeader(custSession.token, false, 'customer'),
+          ],
+        }
       );
     }
 

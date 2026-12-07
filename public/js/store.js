@@ -608,7 +608,7 @@
   async function loadCurrentUser() {
     try {
       const data = await request('/api/auth/me');
-      state.user = data.user && data.user.role === 'customer' ? data.user : null;
+      state.user = data.user ? data.user : null;
       renderAuthButton();
       prefillCheckoutFromUser();
     } catch {
