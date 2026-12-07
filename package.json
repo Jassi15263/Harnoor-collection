@@ -1,0 +1,16 @@
+{
+  "name": "harnoor-collection",
+  "version": "1.1.0",
+  "description": "Harnoor Collection — Boutique Storefront, Customer Booking Dashboard & Camera-enabled Admin Panel",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test tests/api.test.js"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "keywords": ["ecommerce", "booking", "admin-panel", "storefront"],
+  "license": "MIT"
+}

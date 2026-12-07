@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: harnoor-collection
+    runtime: node
+    plan: free
+    buildCommand: npm test
+    startCommand: npm start
+    envVars:
+      - key: GMAIL_USER
+        sync: false
+      - key: GMAIL_APP_PASSWORD
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false

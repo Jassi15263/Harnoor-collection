@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Environment secrets (NEVER commit real passwords)
+.env
+.env.local
+.env.*.local
+
+# Runtime database & uploaded product photos
+data/
+uploads/
+*.db
+*.db-shm
+*.db-wal
+
+# OS / Editor junk
+.DS_Store
+Thumbs.db
+*.log

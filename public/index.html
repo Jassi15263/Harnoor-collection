@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#4c0519" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Harnoor" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+  <title>Harnoor Collection — Shop &amp; Book Online</title>
+  <link rel="stylesheet" href="/css/styles.css?v=18" />
+</head>
+<body>
+  <!-- Royal Velvet & Gold Boutique Header -->
+  <header class="mkt-header">
+    <div class="mkt-top">
+      <div class="container mkt-top-inner">
+        <a href="/" class="brand" id="brand-home">
+          <span class="brand-mark" id="brand-mark">H</span>
+          <span class="brand-text">
+            <span class="brand-name" id="store-name-header">Harnoor Collection</span>
+            <span class="brand-sub">Bedsheets • Suits • Gifts</span>
+          </span>
+        </a>
+
+        <button type="button" class="deliver-pill" id="btn-location-open" title="Allow or change your delivery location">
+          <span class="pill-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </span>
+          <span class="pill-copy">
+            <span class="small-lbl">Delivery Area</span>
+            <strong id="header-user-location">Allow Location</strong>
+          </span>
+        </button>
+
+        <div class="mobile-top-actions" aria-label="Quick mobile actions">
+          <button type="button" class="mobile-icon-btn" id="mobile-btn-wishlist" title="Saved Wishlist" aria-label="Saved Wishlist">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            <span class="mobile-icon-badge hidden" id="mobile-wish-count">0</span>
+          </button>
+          <button type="button" class="mobile-icon-btn mobile-install-pill" id="mobile-btn-install" title="Install App" aria-label="Install App">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </button>
+        </div>
+
+        <form class="mkt-search" id="header-search-form">
+          <select class="mkt-search-cat" id="header-search-cat" aria-label="Search category">
+            <option value="All">All</option>
+          </select>
+          <input type="search" id="search-input" placeholder="Search bedsheets, suits, gift sets..." />
+          <button type="submit" class="mkt-search-btn" aria-label="Search">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </button>
+        </form>
+
+        <div class="mkt-actions">
+          <button type="button" class="mkt-nav-btn" id="btn-auth">
+            <span class="nav-ico" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </span>
+            <span class="nav-copy">
+              <span class="small-lbl" id="auth-small-lbl">Welcome</span>
+              <span class="main-lbl" id="auth-main-lbl">Sign In</span>
+            </span>
+          </button>
+
+          <button type="button" class="mkt-nav-btn" id="btn-nav-orders">
+            <span class="nav-ico" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </span>
+            <span class="nav-copy">
+              <span class="small-lbl">Orders &amp;</span>
+              <span class="main-lbl">Bookings</span>
+            </span>
+          </button>
+
+          <button type="button" class="mkt-nav-btn" id="btn-wishlist-toggle">
+            <span class="nav-ico" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </span>
+            <span class="nav-copy">
+              <span class="small-lbl">Wishlist</span>
+              <span class="main-lbl">Saved (<span id="wish-count">0</span>)</span>
+            </span>
+          </button>
+
+          <button type="button" class="mkt-cart-btn" id="btn-cart">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            <span>My Bag</span>
+            <span class="badge-count" id="cart-count">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="mkt-subnav">
+      <div class="container mkt-subnav-inner" id="subnav-bar">
+        <button type="button" class="subnav-item active" data-subnav="all">All Collection</button>
+        <button type="button" class="subnav-item" data-subnav="deals">Festive Offers</button>
+        <button type="button" class="subnav-item" data-subnav="featured">Signature Picks</button>
+        <span id="subnav-dynamic-cats" style="display:inline-flex; gap:6px;"></span>
+        <a href="tel:+918851796839" class="subnav-item subnav-phone-pill" id="subnav-phone">
+          Order Desk: 8851796839
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile App Install Prompt Banner (hidden in standalone mode or dismissed) -->
+  <div class="mobile-install-banner hidden" id="mobile-install-banner">
+    <div class="container mobile-install-inner">
+      <div class="mobile-install-brand">
+        <span class="mobile-install-icon">H</span>
+        <div class="mobile-install-copy">
+          <strong>Harnoor Collection App</strong>
+          <span>Install for full-screen app experience</span>
+        </div>
+      </div>
+      <div class="mobile-install-btns">
+        <button type="button" class="btn btn-amber btn-sm" id="mobile-banner-install-btn">Install</button>
+        <button type="button" class="mobile-banner-close" id="mobile-banner-dismiss" aria-label="Dismiss install banner">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- SHOP VIEW -->
+    <section id="view-shop">
+      <!-- Rich Hero Carousel -->
+      <div class="hero-carousel" id="hero-carousel">
+        <div class="hero-slide hero-slide-1 active">
+          <div class="hero-copy">
+            <span class="hero-pill" id="announcement-bar">Handcrafted Luxury • Ready to Order &amp; Book</span>
+            <h1 id="hero-title">Harnoor Collection</h1>
+            <p id="hero-tagline">Bedsheets, Suits &amp; Curated Gifts — Style for Every Moment. Explore our fresh collection and reserve your favourite picks online.</p>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
+              <a href="#catalog-section" class="btn btn-amber">Explore Collection ↓</a>
+              <button type="button" class="btn" id="btn-hero-dashboard" style="background:rgba(255,255,255,0.14); color:#fff; border-color:rgba(255,255,255,0.3);">
+                My Bookings &amp; Orders →
+              </button>
+            </div>
+          </div>
+          <div class="hero-info-card">
+            <h4>Store &amp; Booking Desk</h4>
+            <p id="hero-phone">📞 +91 8851796839</p>
+            <p id="hero-hours" style="display:none;"></p>
+            <p id="hero-address">📍 B-88 F-Block, Gali No 18, Kuwar Singh Nagar, Nangloi, New Delhi</p>
+          </div>
+        </div>
+
+        <div class="hero-slide hero-slide-2">
+          <div>
+            <span class="hero-pill">Limited-Time Store Offers</span>
+            <h2>Festive Specials &amp; Value Deals</h2>
+            <p>Save more on curated outfits, accessories, and gift hampers with genuine store pricing and fresh arrivals added directly from our showroom.</p>
+            <button type="button" class="btn btn-amber" data-hero-deals>Shop Today's Deals</button>
+          </div>
+        </div>
+
+        <div class="hero-slide hero-slide-3">
+          <div>
+            <span class="hero-pill">Reserve Now • Pay Later</span>
+            <h2>Book Your Favourite Products with Date &amp; Time Slot</h2>
+            <p>Reserve in-stock items online so nobody else buys them before your visit — choose store pickup, trial booking, or home delivery.</p>
+            <a href="#catalog-section" class="btn btn-amber">Browse &amp; Book Now</a>
+          </div>
+        </div>
+
+        <button type="button" class="carousel-arrow carousel-prev" id="carousel-prev" aria-label="Previous slide">‹</button>
+        <button type="button" class="carousel-arrow carousel-next" id="carousel-next" aria-label="Next slide">›</button>
+        <div class="carousel-dots" id="carousel-dots">
+          <button type="button" class="carousel-dot active" data-slide="0"></button>
+          <button type="button" class="carousel-dot" data-slide="1"></button>
+          <button type="button" class="carousel-dot" data-slide="2"></button>
+        </div>
+      </div>
+
+      <!-- Editorial Category Strip (Auto-populated from Admin products) -->
+      <div class="cat-strip-card hidden" id="category-section">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:10px; flex-wrap:wrap;">
+          <div>
+            <strong style="font-size:1.06rem; font-family:'Playfair Display', Georgia, serif; letter-spacing:0.01em;">Browse by Category</strong>
+            <span class="small muted" style="margin-left:8px;">Curated boutique collections</span>
+          </div>
+          <button type="button" class="btn btn-sm" id="btn-reset-filters">All Collections</button>
+        </div>
+        <div class="category-showcase" id="category-showcase"></div>
+      </div>
+
+      <!-- Clean Full-Width Catalog with Separate Compact Filter Option -->
+      <div id="catalog-section">
+        <div class="results-bar">
+          <div>
+            <strong id="catalog-heading" style="font-size:1.1rem;">All Products</strong>
+            <span class="small muted" id="results-count" style="margin-left:6px;"></span>
+          </div>
+
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm" id="btn-open-filters">
+              🎛️ Filters <span class="badge-count hidden" id="active-filter-count">0</span>
+            </button>
+
+            <select id="sort-select" class="sort-select" aria-label="Sort products">
+              <option value="featured">Sort: Featured</option>
+              <option value="price_asc">Price: Low to High</option>
+              <option value="price_desc">Price: High to Low</option>
+              <option value="newest">Newest First</option>
+              <option value="discount">Biggest Discount</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="product-grid" id="product-grid"></div>
+      </div>
+
+      <!-- Trust Strip -->
+      <div class="trust-strip">
+        <div class="feature-box">
+          <div class="feature-icon">🛡️</div>
+          <div>
+            <h3>100% Genuine Collection</h3>
+            <p>Products verified and updated directly by Harnoor Collection.</p>
+          </div>
+        </div>
+        <div class="feature-box">
+          <div class="feature-icon">📍</div>
+          <div>
+            <h3>Auto Location Detection</h3>
+            <p>Detect your delivery address in one tap for fast booking &amp; delivery.</p>
+          </div>
+        </div>
+        <div class="feature-box">
+          <div class="feature-icon">🔔</div>
+          <div>
+            <h3>Instant Booking Alerts</h3>
+            <p>Allow notifications to receive real-time confirmation &amp; pickup alerts.</p>
+          </div>
+        </div>
+        <div class="feature-box">
+          <div class="feature-icon">📞</div>
+          <div>
+            <h3>Direct Support: <span id="feature-phone">8851796839</span></h3>
+            <p>Call or WhatsApp anytime during store hours for order help.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEDICATED FULL PRODUCT DETAIL & REVIEWS PAGE -->
+    <section id="view-product" class="hidden" style="padding: 18px 0 52px;">
+      <div class="pd-breadcrumb-bar">
+        <button type="button" class="btn btn-sm pd-back-btn" id="btn-pd-back">← Back to Collection</button>
+        <div class="pd-breadcrumb-trail" id="pd-breadcrumb"></div>
+      </div>
+      <div id="product-detail-container"></div>
+    </section>
+
+    <!-- MY BOOKINGS VIEW (Bookings & Tracking Only) -->
+    <section id="view-dashboard" class="hidden" style="padding: 20px 0 48px;">
+      <div class="card" style="margin-bottom: 14px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+          <div>
+            <h2 class="serif" style="margin:0 0 2px; font-size:1.5rem;">My Bookings</h2>
+            <p class="muted small" style="margin:0;" id="dashboard-subtitle">
+              View &amp; track your bookings and shop orders.
+            </p>
+          </div>
+          <div id="dashboard-auth-actions" style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;"></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom: 14px; padding:14px 18px;">
+        <form id="track-form" style="display:flex; gap:10px; flex-wrap:wrap; align-items:flex-end;">
+          <div class="field" style="flex:1 1 200px;">
+            <label for="track-phone">Track by Mobile Number</label>
+            <input type="tel" id="track-phone" placeholder="Enter 10-digit mobile number" required />
+          </div>
+          <div class="field" style="flex:1 1 180px;">
+            <label for="track-code">Order / Booking ID (Optional)</label>
+            <input type="text" id="track-code" placeholder="e.g. HC-482917" />
+          </div>
+          <button type="submit" class="btn btn-primary" style="height:40px;">Track Booking</button>
+        </form>
+      </div>
+
+      <div class="category-pills hidden" id="customer-order-tabs" style="margin-bottom:14px;">
+        <button type="button" class="pill active" data-corder-status="All">All Bookings</button>
+        <button type="button" class="pill" data-corder-status="Pending">Pending</button>
+        <button type="button" class="pill" data-corder-status="Confirmed">Confirmed</button>
+        <button type="button" class="pill" data-corder-status="Ready">Ready</button>
+        <button type="button" class="pill" data-corder-status="Shipping">Shipping</button>
+        <button type="button" class="pill" data-corder-status="Completed">Completed</button>
+        <button type="button" class="pill" data-corder-status="Cancelled">Cancelled</button>
+      </div>
+
+      <div class="orders-list" id="customer-orders-list"></div>
+    </section>
+
+    <!-- DEDICATED MY PROFILE VIEW (Profile & Preferences Only) -->
+    <section id="view-profile" class="hidden" style="padding: 20px 0 48px;">
+      <div class="card" style="max-width:760px; margin:0 auto;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; padding-bottom:16px; border-bottom:1px solid var(--border);">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <span class="pd-reviewer-avatar" id="profile-avatar" style="width:46px; height:46px; font-size:1.1rem;">U</span>
+            <div>
+              <h2 class="serif" style="margin:0 0 2px; font-size:1.45rem;" id="profile-display-name">My Profile</h2>
+              <div class="small muted" id="profile-display-meta">Manage your personal details &amp; preferences</div>
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm" id="btn-profile-back">← Back to Shop</button>
+            <button type="button" class="btn btn-sm btn-danger" id="btn-profile-logout">Sign Out</button>
+          </div>
+        </div>
+
+        <form id="profile-form" style="margin-top:18px; display:flex; flex-direction:column; gap:13px;">
+          <div class="form-grid" style="grid-template-columns:1fr 1fr; gap:12px;">
+            <div class="field">
+              <label for="prof-name">Full Name *</label>
+              <input type="text" id="prof-name" required />
+            </div>
+            <div class="field">
+              <label for="prof-phone">Mobile Number *</label>
+              <input type="tel" id="prof-phone" required maxlength="14" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="prof-address">Saved Delivery Address</label>
+            <input type="text" id="prof-address" placeholder="House no, street, landmark, city" />
+          </div>
+          <div>
+            <button type="submit" class="btn btn-amber" style="padding:10px 22px; font-weight:700;">Save Profile</button>
+          </div>
+        </form>
+
+        <div style="margin-top:20px; padding-top:16px; border-top:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+          <span class="small muted" style="font-weight:600;">Account Preferences &amp; App:</span>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm" id="btn-notify-perm">
+              <span id="notify-lbl">🔔 Enable Order Alerts</span>
+            </button>
+            <button type="button" class="btn btn-sm" id="btn-install-app">📲 Install App</button>
+            <button type="button" class="btn btn-sm" id="btn-profile-location">📍 Update Location</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Back to top + Rich Footer (NO Admin Link) -->
+  <button type="button" class="back-to-top" id="btn-back-to-top">Back to top ↑</button>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3 class="serif" style="margin:0 0 8px; color:#fff; font-size:1.35rem;" id="footer-store-name">Harnoor Collection</h3>
+          <p class="small" style="color:#e5d9dd; margin:0 0 10px;" id="footer-tagline">
+            Exclusive collection — browse live products, reserve items &amp; book online.
+          </p>
+          <div class="small" style="color:#fde68a; display:none;" id="footer-hours"></div>
+        </div>
+
+        <div>
+          <div class="footer-title">Customer Account</div>
+          <ul class="footer-links">
+            <li><button type="button" id="footer-shop" style="background:none; border:none; padding:0;">Shop Collection</button></li>
+            <li><button type="button" id="footer-dash" style="background:none; border:none; padding:0;">My Bookings</button></li>
+            <li><button type="button" id="footer-cart" style="background:none; border:none; padding:0;">Shopping Cart</button></li>
+            <li><button type="button" id="footer-login" style="background:none; border:none; padding:0;">Login / Sign Up (OTP)</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-title">Shop by Category</div>
+          <ul class="footer-links" id="footer-categories">
+            <li class="small" style="color:#cbb8bf;">Categories update automatically</li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-title">Store Contact &amp; App</div>
+          <ul class="footer-links">
+            <li><a id="footer-phone-link" href="tel:+918851796839">📞 <span id="footer-phone">+91 8851796839</span></a></li>
+            <li id="footer-address">📍 B-88 F-Block, Gali No 18, Kuwar Singh Nagar, Nangloi, New Delhi</li>
+            <li style="margin-top:6px; display:flex; gap:8px; flex-wrap:wrap;">
+              <a id="footer-whatsapp-link" href="https://wa.me/918851796839" target="_blank" rel="noopener" class="btn btn-emerald btn-sm">
+                💬 WhatsApp
+              </a>
+              <button type="button" id="footer-install" class="btn btn-amber btn-sm">📲 Install App</button>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-policy-box">
+        <div class="footer-policy-title">Exchange &amp; Return Policy</div>
+        <ul class="footer-policy-list">
+          <li><strong>Shop Pickup:</strong> Customers can inspect items directly at the store counter before pickup.</li>
+          <li><strong>48-Hour Easy Exchange (Home Delivery):</strong> Exchange available within 2 days for damaged or wrong items (unused, unwashed, with original packing &amp; tag).</li>
+          <li><strong>Opening Video Required:</strong> Please record a quick parcel opening video for any damage or missing-item claim.</li>
+          <li><strong>Exchange Help:</strong> No cash refunds; quick replacement/exchange via WhatsApp or Call on <strong id="footer-policy-phone">+91 8851796839</strong>.</li>
+        </ul>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="footer-year"></span> <strong id="footer-copy-name">Harnoor Collection</strong>. All rights reserved.</span>
+        <span>Helpline: <strong id="footer-support-num">8851796839</strong></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Contact -->
+  <a id="whatsapp-fab" href="https://wa.me/918851796839" target="_blank" rel="noopener" class="whatsapp-fab">
+    💬 WhatsApp: 8851796839
+  </a>
+
+  <!-- SEPARATE SLIDE-OVER FILTER DRAWER (Keeps Home Page Clean) -->
+  <div class="drawer-backdrop" id="filter-drawer">
+    <div class="drawer" style="max-width:360px;">
+      <div class="modal-header" style="margin-bottom:4px;">
+        <h3>Filter Products</h3>
+        <button type="button" class="btn btn-sm" id="close-filter-drawer">✕</button>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-title">Category</div>
+        <div id="drawer-categories"></div>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-title">Price Range</div>
+        <label class="filter-option"><input type="radio" name="price-range" value="all" checked /> All Prices</label>
+        <label class="filter-option"><input type="radio" name="price-range" value="0-500" /> Under ₹500</label>
+        <label class="filter-option"><input type="radio" name="price-range" value="500-1500" /> ₹500 – ₹1,500</label>
+        <label class="filter-option"><input type="radio" name="price-range" value="1500-3000" /> ₹1,500 – ₹3,000</label>
+        <label class="filter-option"><input type="radio" name="price-range" value="3000-" /> Above ₹3,000</label>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-title">Deals &amp; Availability</div>
+        <label class="filter-option"><input type="checkbox" id="filter-deals" /> Today's Deals (Discounted)</label>
+        <label class="filter-option"><input type="checkbox" id="filter-instock" /> In Stock Only</label>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:auto; padding-top:12px;">
+        <button type="button" class="btn" id="drawer-reset-filters">Reset All</button>
+        <button type="button" class="btn btn-primary" id="drawer-apply-filters">Apply Filters</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CART & BOOKING DRAWER -->
+  <div class="drawer-backdrop" id="cart-drawer">
+    <div class="drawer">
+      <div class="modal-header" style="margin-bottom:4px;">
+        <h3>Shopping Cart &amp; Booking</h3>
+        <button type="button" class="btn btn-sm" id="close-cart">✕</button>
+      </div>
+
+      <div id="cart-items-container"></div>
+
+      <div id="checkout-section" class="hidden" style="border-top:1px solid var(--border); padding-top:12px;">
+        <div class="price-summary-box" id="price-summary-box" style="margin-bottom:12px;"></div>
+
+        <div id="cart-login-gate" class="hidden" style="background:#fbf7f0; border:1px solid #e6d8c3; border-radius:12px; padding:14px; text-align:center; margin-bottom:12px;">
+          <strong style="display:block; margin-bottom:4px; color:#4c0519;">Sign in required to place booking</strong>
+          <p class="small muted" style="margin:0 0 12px;">Please sign in with your Email &amp; OTP to confirm your order or shop booking.</p>
+          <button type="button" class="btn btn-primary" id="btn-cart-signin" style="width:100%; padding:11px;">Sign In / Sign Up to Book →</button>
+        </div>
+
+        <!-- Location Permission Prompt during Booking -->
+        <div class="loc-prompt-banner hidden" id="cart-location-prompt" style="margin-bottom:12px;">
+          <span>📍 Allow location to auto-fill your address</span>
+          <button type="button" class="btn btn-amber btn-sm" id="btn-prompt-detect-loc">Allow Location</button>
+        </div>
+
+        <form id="checkout-form" style="display:flex; flex-direction:column; gap:10px;">
+          <div class="field">
+            <label for="order-type">Order / Pickup Option *</label>
+            <select id="order-type" required>
+              <option value="pickup">🏪 Shop Pickup (Aap shop par aakar lenge)</option>
+              <option value="delivery">🚚 Home Delivery (Ghar par delivery)</option>
+              <option value="booking">📅 Advance Shop Booking (Reserve Item)</option>
+            </select>
+          </div>
+          <div id="checkout-pickup-hint" class="small" style="background:#fbf7f1; border:1px solid #eadfcd; border-radius:9px; padding:8px 10px; color:#4c0519;">
+            🏪 <strong>Shop Address:</strong> <span id="checkout-shop-address">B-88 F-Block, Gali No 18, Kuwar Singh Nagar, Nangloi, New Delhi</span>
+          </div>
+          <div class="form-grid checkout-date-grid">
+            <div class="field">
+              <label for="booking-date" id="booking-date-lbl">Shop Visit / Pickup Date *</label>
+              <input type="date" id="booking-date" required />
+            </div>
+            <div class="field">
+              <label for="booking-slot" id="booking-slot-lbl">Pickup Time Slot *</label>
+              <select id="booking-slot" required>
+                <option value="Morning (10 AM – 1 PM)">Morning (10 AM – 1 PM)</option>
+                <option value="Afternoon (1 PM – 5 PM)">Afternoon (1 PM – 5 PM)</option>
+                <option value="Evening (5 PM – 9 PM)">Evening (5 PM – 9 PM)</option>
+                <option value="Anytime">Anytime</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="cust-name">Full Name *</label>
+            <input type="text" id="cust-name" required placeholder="Enter your full name" />
+          </div>
+          <div class="field">
+            <label for="cust-phone">Mobile Number *</label>
+            <input type="tel" id="cust-phone" required placeholder="10-digit mobile number" />
+          </div>
+          <div class="field hidden" id="cust-address-field">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <label for="cust-address" id="cust-address-lbl">Delivery Address *</label>
+              <button type="button" class="btn btn-sm" id="btn-cart-detect-loc" style="padding:3px 8px; font-size:0.74rem;">📍 Use Current Location</button>
+            </div>
+            <textarea id="cust-address" rows="2" placeholder="House no, street, landmark, city"></textarea>
+          </div>
+          <div class="field">
+            <label for="payment-method">Payment Method</label>
+            <select id="payment-method">
+              <option value="Pay on Delivery / Pickup">Pay on Delivery / Pickup</option>
+              <option value="UPI / QR at Store">UPI / QR at Store</option>
+              <option value="Cash on Delivery">Cash on Delivery</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="order-notes">Notes / Size / Special Request</label>
+            <input type="text" id="order-notes" placeholder="Size, color, gift wrap..." />
+          </div>
+          <button type="submit" class="btn btn-primary" id="btn-place-order" style="width:100%; padding:12px;">
+            Place Order / Confirm Booking
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUTO LOCATION MODAL -->
+  <div class="backdrop" id="location-modal">
+    <div class="modal" style="max-width:450px;">
+      <div class="modal-header">
+        <h3>Choose Your Location</h3>
+        <button type="button" class="btn btn-sm" id="close-location">✕</button>
+      </div>
+      <p class="small muted" style="margin:0 0 14px;">
+        Detect your current location automatically or enter your area/address to pre-fill delivery &amp; pickup orders.
+      </p>
+      <button type="button" class="btn btn-amber" id="btn-detect-gps" style="width:100%; margin-bottom:14px; padding:11px;">
+        📍 Allow Location Access
+      </button>
+      <div id="gps-status-msg" class="small muted hidden" style="margin-bottom:12px; padding:8px 10px; background:var(--surface-alt); border-radius:8px;"></div>
+
+      <form id="location-form" style="display:flex; flex-direction:column; gap:11px;">
+        <div class="field">
+          <label for="loc-label">Area / City / Pincode *</label>
+          <input type="text" id="loc-label" required placeholder="e.g. Sector 14, Gurgaon 122001" />
+        </div>
+        <div class="field">
+          <label for="loc-full-address">Full Street Address (Optional)</label>
+          <textarea id="loc-full-address" rows="2" placeholder="House no, floor, landmark..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Save Location</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- INSTALL APP MODAL (Fallback if browser doesn't fire native prompt) -->
+  <div class="backdrop" id="install-modal">
+    <div class="modal" style="max-width:440px;">
+      <div class="modal-header">
+        <h3>Install Harnoor Collection App</h3>
+        <button type="button" class="btn btn-sm" id="close-install">✕</button>
+      </div>
+      <p class="small muted" style="margin:0 0 12px;">
+        Install <strong>Harnoor Collection</strong> on your phone or computer so it opens like a dedicated app with instant access:
+      </p>
+      <div class="card" style="background:var(--surface-alt); font-size:0.88rem; display:flex; flex-direction:column; gap:8px;">
+        <div><strong>Android (Chrome):</strong> Tap the <strong>⋮ Menu</strong> (top right) → <strong>Install app</strong> or <strong>Add to Home screen</strong>.</div>
+        <div><strong>iPhone / iPad (Safari):</strong> Tap the <strong>Share (↑)</strong> icon → <strong>Add to Home Screen</strong>.</div>
+        <div><strong>Desktop (Chrome / Edge):</strong> Click the <strong>Install (⊕)</strong> icon in the address bar.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCT DETAIL MODAL -->
+  <div class="backdrop" id="product-modal">
+    <div class="modal" style="max-width:780px;">
+      <div class="modal-header">
+        <h3 id="pm-title">Product Details</h3>
+        <button type="button" class="btn btn-sm" id="close-pm">✕</button>
+      </div>
+      <div id="pm-body"></div>
+    </div>
+  </div>
+
+  <!-- 2-STEP EMAIL + OTP AUTH MODAL -->
+  <div class="backdrop" id="auth-modal">
+    <div class="modal" style="max-width:440px;">
+      <div class="modal-header">
+        <h3 id="auth-modal-title">Sign in or Create Account</h3>
+        <button type="button" class="btn btn-sm" id="close-auth">✕</button>
+      </div>
+
+      <form id="otp-step1-form" style="display:flex; flex-direction:column; gap:13px;">
+        <p class="small muted" style="margin:0;">
+          Enter your email address. We will send a real 6-digit One Time Password (OTP) to your inbox.
+        </p>
+        <div class="field">
+          <label for="otp-email">Email Address *</label>
+          <input type="email" id="otp-email" required placeholder="you@gmail.com" />
+        </div>
+        <button type="submit" class="btn btn-amber" id="btn-send-otp" style="padding:11px; font-weight:700;">
+          Continue &amp; Send OTP
+        </button>
+      </form>
+
+      <form id="otp-step2-form" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.88rem; gap:8px; flex-wrap:wrap;">
+          <span>OTP sent to <strong id="otp-target-email"></strong></span>
+          <button type="button" class="btn btn-sm" id="btn-change-email">Change</button>
+        </div>
+
+        <div class="otp-sms-preview">
+          📧 Check your email inbox (and Spam folder if needed) for the 6-digit OTP from <strong>Harnoor Collection</strong>.
+        </div>
+
+        <div class="field">
+          <label for="otp-code">Enter 6-Digit OTP *</label>
+          <input type="text" inputmode="numeric" maxlength="6" id="otp-code" class="otp-code-input" required placeholder="------" />
+        </div>
+
+        <div id="otp-new-user-fields" class="hidden" style="display:flex; flex-direction:column; gap:10px; padding:10px; background:var(--surface-alt); border-radius:8px;">
+          <div class="small" style="font-weight:700; color:var(--primary);">New Account — Complete your profile</div>
+          <div class="field">
+            <label for="otp-name">Full Name *</label>
+            <input type="text" id="otp-name" placeholder="Enter your full name" />
+          </div>
+          <div class="field">
+            <label for="otp-phone">Mobile Number * (for order &amp; booking calls)</label>
+            <div class="phone-input-group">
+              <span class="phone-prefix">+91</span>
+              <input type="tel" id="otp-phone" maxlength="14" placeholder="10-digit mobile number" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="otp-address">Delivery Address (Optional)</label>
+            <input type="text" id="otp-address" placeholder="House no, street, city" />
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="btn-verify-otp" style="padding:11px;">
+          Verify OTP &amp; Continue
+        </button>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.84rem;">
+          <span class="muted" id="otp-timer-text">OTP valid for 5:00</span>
+          <button type="button" class="btn btn-sm" id="btn-resend-otp" disabled>Resend OTP</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ORDER / BOOKING CONFIRMATION MODAL -->
+  <div class="backdrop" id="confirm-modal">
+    <div class="modal" style="max-width:490px; text-align:center;">
+      <div style="font-size:2.6rem; margin-bottom:6px;">✅</div>
+      <h3 style="margin:0 0 6px;">Order / Booking Confirmed!</h3>
+      <p class="muted" style="margin:0 0 14px;">Booking ID: <strong id="conf-code"></strong></p>
+      <div class="card" style="text-align:left; margin-bottom:16px;" id="conf-summary"></div>
+      <div style="display:flex; gap:9px; justify-content:center; flex-wrap:wrap;">
+        <button type="button" class="btn btn-amber" id="conf-go-dashboard">View in My Bookings</button>
+        <a id="conf-whatsapp" href="#" target="_blank" rel="noopener" class="btn btn-emerald">💬 Send on WhatsApp</a>
+        <button type="button" class="btn" id="conf-close">Continue Shopping</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FULLSCREEN PHOTO GALLERY LIGHTBOX -->
+  <div class="backdrop lightbox-backdrop" id="photo-lightbox">
+    <div class="lightbox-dialog">
+      <div class="lightbox-topbar">
+        <div class="lightbox-title" id="lb-title">Product Photos</div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span class="lightbox-counter" id="lb-counter">1 / 1</span>
+          <button type="button" class="btn btn-sm" id="lb-close">✕ Close</button>
+        </div>
+      </div>
+      <div class="lightbox-stage">
+        <button type="button" class="lightbox-arrow prev" id="lb-prev" aria-label="Previous photo">‹</button>
+        <img id="lb-main-img" src="" alt="Full view" />
+        <button type="button" class="lightbox-arrow next" id="lb-next" aria-label="Next photo">›</button>
+      </div>
+      <div class="lightbox-thumbs" id="lb-thumbs"></div>
+    </div>
+  </div>
+
+  <!-- MOBILE APP BOTTOM NAVIGATION BAR -->
+  <nav class="mobile-bottom-nav" id="mobile-bottom-nav" aria-label="App Navigation">
+    <button type="button" class="mnav-item active" data-mnav="home">
+      <span class="mnav-ico" aria-hidden="true">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </span>
+      <span class="mnav-lbl">Home</span>
+    </button>
+
+    <button type="button" class="mnav-item" data-mnav="categories">
+      <span class="mnav-ico" aria-hidden="true">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+      </span>
+      <span class="mnav-lbl">Categories</span>
+    </button>
+
+    <button type="button" class="mnav-item" data-mnav="bookings">
+      <span class="mnav-ico" aria-hidden="true">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      </span>
+      <span class="mnav-lbl">Bookings</span>
+    </button>
+
+    <button type="button" class="mnav-item" data-mnav="cart">
+      <span class="mnav-ico" aria-hidden="true">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="mnav-badge hidden" id="mnav-cart-count">0</span>
+      </span>
+      <span class="mnav-lbl">Bag</span>
+    </button>
+
+    <button type="button" class="mnav-item" data-mnav="account">
+      <span class="mnav-ico" aria-hidden="true">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </span>
+      <span class="mnav-lbl" id="mnav-auth-lbl">Sign In</span>
+    </button>
+  </nav>
+
+  <script src="/js/api.js?v=18"></script>
+  <script src="/js/store.js?v=18"></script>
+</body>
+</html>
